@@ -1,0 +1,27 @@
+document.getElementById('hostButton').addEventListener('click', function() {
+    // Get the username entered by the user
+    const username = document.getElementById('username').value.trim();
+
+    // Check if the username is provided
+    if (username) {
+        // Generate the domain name
+        const domainName = `www.${username}.host`;
+
+        // Simulate instant hosting and log the process
+        simulateHosting(domainName);
+    } else {
+        alert('Please enter a valid username.');
+    }
+});
+
+function simulateHosting(domain) {
+    // Display a message indicating hosting simulation
+    alert(`Simulating hosting for ${domain}...`);
+
+    // Mock delay to simulate hosting time
+    setTimeout(() => {
+        // Open the hosted website in a new tab
+        window.open(`https://www.example.com`, '_blank');
+        alert(`${domain} is hosted successfully!`);
+    }, 2000); // simulate 2 seconds for hosting
+}
